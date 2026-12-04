@@ -1,0 +1,464 @@
+{
+  "generated_at": "2026-12-04T14:38:27Z",
+  "mode": "live",
+  "sample_data": false,
+  "attribution": "Data by CoinGecko API",
+  "token": {
+    "address": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+    "network": "solana",
+    "name": "Bonk",
+    "symbol": "Bonk",
+    "coingecko_coin_id": "bonk",
+    "gt_verified": true,
+    "citation": 2
+  },
+  "price": {
+    "price_usd": 1.996268831e-06,
+    "price_cross_check_usd": 1.9962688314523634e-06,
+    "change_24h_pct": -5.45318675703069,
+    "change_7d_pct": -8.733940192530254,
+    "change_7d_method": "computed from daily OHLCV closes (latest close vs close 7 days earlier) on the most liquid pool",
+    "volume_24h_usd": 663204.242579097,
+    "market_cap_usd": 175660205.382211,
+    "fdv_usd": 175660205.380619,
+    "last_trade_timestamp": null,
+    "largest_1d_move_7d": {
+      "date": "2026-11-28",
+      "pct": -5.079420238301724,
+      "volume_usd": 55879.45438605497,
+      "close_usd": 2.0762043988904355e-06,
+      "volume_vs_7d_median": 0.32847816077391956
+    },
+    "citations": {
+      "price": 3,
+      "cross_check": 4,
+      "change_24h": 4,
+      "ohlcv": 7
+    }
+  },
+  "liquidity": {
+    "total_reserve_usd": 1344626.5972897066,
+    "volume_to_liquidity_24h": 0.4932255868773406,
+    "top_pools": [
+      {
+        "name": "Bonk / SOL",
+        "dex": "orca",
+        "address": "5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9",
+        "reserve_usd": 196528.5807,
+        "reserve_flag": null,
+        "volume_24h_usd": 211481.073190873,
+        "change_24h_pct": -5.84,
+        "buys_24h": 7654,
+        "sells_24h": 5095,
+        "pool_created_at": "2026-05-01T00:00:04Z"
+      },
+      {
+        "name": "Bonk / USDC",
+        "dex": "meteora",
+        "address": "31p1hptjhFo6ZD8oBqkfutNXQKGGPyi7YcEAfsyKW777",
+        "reserve_usd": 186833.9924,
+        "reserve_flag": null,
+        "volume_24h_usd": 341788.139471789,
+        "change_24h_pct": -5.45,
+        "buys_24h": 1159,
+        "sells_24h": 1199,
+        "pool_created_at": "2026-05-01T01:08:20Z"
+      },
+      {
+        "name": "Bonk / SOL",
+        "dex": "orca",
+        "address": "BqnpCdDLPV2pFdAaLnVidmn3G93RP2p5oRdGEY2sJGez",
+        "reserve_usd": 86216.9474,
+        "reserve_flag": null,
+        "volume_24h_usd": 994.5027357237,
+        "change_24h_pct": -4.11,
+        "buys_24h": 75,
+        "sells_24h": 192,
+        "pool_created_at": "2023-07-05T14:39:01Z"
+      },
+      {
+        "name": "Bonk / USDC",
+        "dex": "zerofi",
+        "address": "5Dp922oSaj9rdLHTxZzq1B7QV7KmwY7U7K1JNCRhc45J",
+        "reserve_usd": 62932.409,
+        "reserve_flag": null,
+        "volume_24h_usd": 40920.1315539034,
+        "change_24h_pct": -5.44,
+        "buys_24h": 930,
+        "sells_24h": 962,
+        "pool_created_at": "2026-06-16T19:28:58Z"
+      },
+      {
+        "name": "Bonk / SOL",
+        "dex": "orca",
+        "address": "3ne4mWqdYuNiYrYZC9TrA3FcfuFdErghH97vNPbjicr1",
+        "reserve_usd": 50744.8402,
+        "reserve_flag": null,
+        "volume_24h_usd": 7229.4014887452,
+        "change_24h_pct": -3.99,
+        "buys_24h": 362,
+        "sells_24h": 520,
+        "pool_created_at": "2023-07-05T14:33:04Z"
+      }
+    ],
+    "pools_returned": 20,
+    "oldest_pool_days": 1429,
+    "citations": {
+      "total_reserve": 3,
+      "pools": 5
+    }
+  },
+  "holders": {
+    "holder_count": 1015156,
+    "distribution_percentage": {
+      "top_10": "40.6784",
+      "11_20": "9.832",
+      "21_40": "11.7146",
+      "rest": "37.775"
+    },
+    "top_10_pct": 40.6784,
+    "top_holders": [
+      {
+        "rank": 1,
+        "address": "51yZyDSnec4xnUv7XLRVYcDyV4x3wUtzrDcRaYbmQU5j",
+        "label": null,
+        "percentage": 10.3951,
+        "value_usd": 18260060.99,
+        "explorer_url": null
+      },
+      {
+        "rank": 2,
+        "address": "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM",
+        "label": "Wallet 3",
+        "percentage": 9.4858,
+        "value_usd": 16662749.64,
+        "explorer_url": null
+      },
+      {
+        "rank": 3,
+        "address": "5LnceirzvTMr1Knv2gnw71iM96q35PEGeRZ7iRiXYzA7",
+        "label": null,
+        "percentage": 4.8411,
+        "value_usd": 8503946.0,
+        "explorer_url": null
+      },
+      {
+        "rank": 4,
+        "address": "3B7XAQrLoEMDEGvX8569F9GRb9PcXXocJmj5wvhhei9z",
+        "label": null,
+        "percentage": 2.9535,
+        "value_usd": 5188119.17,
+        "explorer_url": null
+      },
+      {
+        "rank": 5,
+        "address": "8Mm46CsqxiyAputDUp2cXHg41HE3BfynTeMBDwzrMZQH",
+        "label": null,
+        "percentage": 2.9519,
+        "value_usd": 5185255.98,
+        "explorer_url": null
+      },
+      {
+        "rank": 6,
+        "address": "DDrxSAP14UxBJ9Xz2EaqM9WSTuavX6SuBNtsDpiVhGr6",
+        "label": null,
+        "percentage": 2.5062,
+        "value_usd": 4402438.68,
+        "explorer_url": null
+      },
+      {
+        "rank": 7,
+        "address": "1tjoQzWg21ceMAhyLVs4s2Zc1Pm27mLTcJ9EfEFu7km",
+        "label": null,
+        "percentage": 2.4494,
+        "value_usd": 4302696.39,
+        "explorer_url": null
+      },
+      {
+        "rank": 8,
+        "address": "AVPKzX2QZ8E23SWR728yhMTnnqr9UjAZdgemfaE3qHg5",
+        "label": null,
+        "percentage": 2.0249,
+        "value_usd": 3556865.97,
+        "explorer_url": null
+      },
+      {
+        "rank": 9,
+        "address": "2Ejnns2Fd5gsZdFJbnkZmQEwbrgoiMc2ikKcS2z2Ps3e",
+        "label": null,
+        "percentage": 1.7599,
+        "value_usd": 3091394.79,
+        "explorer_url": null
+      },
+      {
+        "rank": 10,
+        "address": "Am8MAEorCMAKxphqjAz3Ff59NEwPm4W2eS3DQLi2B4hg",
+        "label": null,
+        "percentage": 1.3106,
+        "value_usd": 2302174.96,
+        "explorer_url": null
+      }
+    ],
+    "last_updated": "2026-12-04T14:30:08Z",
+    "note": "Holder data is beta per CoinGecko docs; distribution includes all wallet types (CEX, treasury, pools).",
+    "citations": {
+      "distribution": 2,
+      "top_holders": 6
+    }
+  },
+  "security": {
+    "gt_score": 59.81285714285715,
+    "gt_score_details": {
+      "pool": 62.857,
+      "transaction": 80.0,
+      "creation": 100.0,
+      "info": 100.0,
+      "holders": 75.0
+    },
+    "gt_verified": true,
+    "mint_authority": "no",
+    "freeze_authority": "no",
+    "is_honeypot": "unknown",
+    "developer_holding_percentage": 0.0,
+    "launchpad_details": null,
+    "citations": {
+      "security": 2
+    }
+  },
+  "category": {
+    "available": true,
+    "coin_categories": [
+      "BNB Chain Ecosystem",
+      "Solana Ecosystem",
+      "Polygon Ecosystem",
+      "Meme",
+      "Arbitrum Ecosystem",
+      "Ethereum Ecosystem",
+      "Aptos Ecosystem",
+      "Dog-Themed",
+      "Solana Meme",
+      "Neon Ecosystem",
+      "GMCI Meme Index",
+      "GMCI Index",
+      "Made in USA",
+      "Unichain Ecosystem",
+      "Coinbase 50 Index",
+      "4chan-Themed"
+    ],
+    "citation": 9,
+    "primary_category": {
+      "id": "meme-token",
+      "name": "Meme",
+      "market_cap_usd": 19115034953.881287,
+      "market_cap_change_24h_pct": -1.3133356023116054,
+      "volume_24h_usd": 2374916418.0649023,
+      "citation": 11
+    },
+    "comparables": [
+      {
+        "id": "dogecoin",
+        "symbol": "doge",
+        "name": "Dogecoin",
+        "price_usd": 0.055966,
+        "market_cap_usd": 8787485041.0,
+        "change_24h_pct": -0.39497,
+        "change_7d_pct": -4.2516
+      },
+      {
+        "id": "shiba-inu",
+        "symbol": "shib",
+        "name": "Shiba Inu",
+        "price_usd": 3.42e-06,
+        "market_cap_usd": 2015398700.0,
+        "change_24h_pct": -3.57817,
+        "change_7d_pct": -7.2072
+      },
+      {
+        "id": "memecore",
+        "symbol": "m",
+        "name": "MemeCore",
+        "price_usd": 0.612855,
+        "market_cap_usd": 1412692919.0,
+        "change_24h_pct": -11.25393,
+        "change_7d_pct": -25.6541
+      },
+      {
+        "id": "pepe",
+        "symbol": "pepe",
+        "name": "Pepe",
+        "price_usd": 3.24e-06,
+        "market_cap_usd": 1361886453.0,
+        "change_24h_pct": -4.74275,
+        "change_7d_pct": -10.0852
+      },
+      {
+        "id": "bianrensheng",
+        "symbol": "\u5e01\u5b89\u4eba\u751f",
+        "name": "\u5e01\u5b89\u4eba\u751f (BinanceLife)",
+        "price_usd": 0.436985,
+        "market_cap_usd": 436984674.0,
+        "change_24h_pct": 0.02778,
+        "change_7d_pct": -3.1307
+      }
+    ],
+    "comparables_median_change_24h_pct": -4.74275,
+    "comparables_citation": 12
+  },
+  "why_it_moved": {
+    "sharp_move": true,
+    "explanation": [
+      "The token moved down -5.45% in 24h, with its largest daily move of the last 7 days on 2026-11-28 at -5.08%.",
+      "Volume on the move day was only 0.3x the 7-day median, so the move happened on thin trading and may reflect low liquidity rather than broad demand.",
+      "On the deepest pool (Bonk / SOL, orca), 24h flow was 7654 buys vs 5095 sells.",
+      "The move is in line with comparable tokens in its category (median) at -4.74% over 24h, so it looks category-wide rather than token-specific.",
+      "This explanation only uses CoinGecko price, volume, pool and category data. It does not use news or social signals, so causes outside market data are not covered."
+    ],
+    "citations": {
+      "ohlcv": 7,
+      "pools": 5,
+      "liquidity_events": null,
+      "category": 11,
+      "comparables": 12
+    }
+  },
+  "risk": {
+    "score": 25,
+    "band": "Moderate",
+    "scale": "0-100, higher = riskier",
+    "rules": [
+      {
+        "rule": "Liquidity at least $250k",
+        "points": 0,
+        "evidence": "total reserve $1,344,626.60",
+        "citation": 3
+      },
+      {
+        "rule": "Top 10 holders 30-50%",
+        "points": 15,
+        "evidence": "top 10 hold 40.68%",
+        "citation": 2
+      },
+      {
+        "rule": "Mint authority renounced",
+        "points": 0,
+        "evidence": "mint_authority = no",
+        "citation": 2
+      },
+      {
+        "rule": "Freeze authority renounced",
+        "points": 0,
+        "evidence": "freeze_authority = no",
+        "citation": 2
+      },
+      {
+        "rule": "Honeypot status unknown",
+        "points": 5,
+        "evidence": "is_honeypot = unknown",
+        "citation": 2
+      },
+      {
+        "rule": "GT score 40-60",
+        "points": 5,
+        "evidence": "gt_score 59.8",
+        "citation": 2
+      },
+      {
+        "rule": "Oldest returned pool at least 30 days",
+        "points": 0,
+        "evidence": "oldest of 20 returned pools is 1429d old",
+        "citation": 5
+      }
+    ],
+    "note": "Rule-based score over CoinGecko data only. It is a screening aid, not financial advice."
+  },
+  "data_gaps": [
+    "ticker 'BONK' matched 14 Solana tokens; using the one in the deepest pool (Bonk / SOL, DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263). Pass the address directly to disambiguate.",
+    "liquidity_events: CoinGecko does not track liquidity events for Solana pools (the API returns HTTP 400 for every DEX checked), so add/remove liquidity context is unavailable"
+  ],
+  "citations": [
+    {
+      "n": 1,
+      "endpoint": "GET /onchain/search/pools?query=BONK",
+      "fetched_at": "2026-12-04T14:38:21Z",
+      "mode": "live",
+      "note": "resolve ticker to a Solana token address"
+    },
+    {
+      "n": 2,
+      "endpoint": "GET /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/info",
+      "fetched_at": "2026-12-04T14:38:22Z",
+      "mode": "live",
+      "note": "metadata, GT score, holder distribution, mint/freeze authority"
+    },
+    {
+      "n": 3,
+      "endpoint": "GET /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "fetched_at": "2026-12-04T14:38:22Z",
+      "mode": "live",
+      "note": "price, FDV, market cap, total reserve, 24h volume"
+    },
+    {
+      "n": 4,
+      "endpoint": "GET /onchain/simple/networks/solana/token_price/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263?include_24hr_price_change=true&include_24hr_vol=true&include_market_cap=true&include_total_reserve_in_usd=true",
+      "fetched_at": "2026-12-04T14:38:23Z",
+      "mode": "live",
+      "note": "cross-check price and 24h change"
+    },
+    {
+      "n": 5,
+      "endpoint": "GET /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/pools",
+      "fetched_at": "2026-12-04T14:38:23Z",
+      "mode": "live",
+      "note": "top pools: liquidity, volume, pool age, buy/sell counts"
+    },
+    {
+      "n": 6,
+      "endpoint": "GET /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/top_holders?holders=10",
+      "fetched_at": "2026-12-04T14:38:24Z",
+      "mode": "live",
+      "note": "largest holder wallets and concentration"
+    },
+    {
+      "n": 7,
+      "endpoint": "GET /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/ohlcv/day?limit=30",
+      "fetched_at": "2026-12-04T14:38:25Z",
+      "mode": "live",
+      "note": "daily candles for 7d change and move detection"
+    },
+    {
+      "n": 8,
+      "endpoint": "GET /onchain/networks/solana/pools/5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9/liquidity_events",
+      "fetched_at": "2026-12-04T14:38:25Z",
+      "mode": "live",
+      "note": "recent add/remove liquidity on a deep pool"
+    },
+    {
+      "n": 9,
+      "endpoint": "GET /coins/bonk?localization=false&tickers=false&market_data=true&community_data=false&developer_data=false",
+      "fetched_at": "2026-12-04T14:38:26Z",
+      "mode": "live",
+      "note": "CoinGecko categories and 7d market data"
+    },
+    {
+      "n": 10,
+      "endpoint": "GET /coins/categories/list",
+      "fetched_at": "2026-12-04T14:38:26Z",
+      "mode": "live",
+      "note": "map category names to category IDs"
+    },
+    {
+      "n": 11,
+      "endpoint": "GET /coins/categories",
+      "fetched_at": "2026-12-04T14:38:27Z",
+      "mode": "live",
+      "note": "category market cap change over 24h"
+    },
+    {
+      "n": 12,
+      "endpoint": "GET /coins/markets?vs_currency=usd&category=meme-token&price_change_percentage=24h%2C7d&per_page=10&order=market_cap_desc",
+      "fetched_at": "2026-12-04T14:38:27Z",
+      "mode": "live",
+      "note": "comparable tokens in the same category"
+    }
+  ]
+}
