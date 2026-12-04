@@ -1,0 +1,19 @@
+TRENDING SCREEN — 2026-12-04T14:40:28Z (live)
+Screening the base tokens of Solana's trending pools, ranked by risk score (lower is safer).
+
+Quantum Inu (QI): $0.00104054, 24h -11.19%, risk 28/100 (Moderate)
+  +10 Liquidity $50k-$250k: total reserve $83,125.1844
+  +5 24h volume over 3x liquidity: ratio 39.02x
+  +8 Top 10 holders 15-30%: top 10 hold 23.00%
+
+pqc.market (PQC): $0.00027697, 24h -21.43%, risk 45/100 (Moderate)
+  +20 Liquidity $10k-$50k: total reserve $38,579.1799
+  +5 24h volume over 3x liquidity: ratio 44.87x
+  +15 Top 10 holders 30-50%: top 10 hold 30.48%
+
+BB84 (BB84): $0.00021961, 24h +25.22%, risk 70/100 (High)
+  +20 Liquidity $10k-$50k: total reserve $19,356.6107
+  +5 24h volume over 3x liquidity: ratio 3.22x
+  +25 Top 10 holders over 50%: top 10 hold 71.62%
+
+Data by CoinGecko API. Not financial advice.

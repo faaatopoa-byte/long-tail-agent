@@ -1,0 +1,9 @@
+WATCHLIST REPORT — 2026-12-04T14:40:46Z (live)
+
+Bonk (Bonk): $0.000002, 24h -5.45%, risk 25/100 (Moderate)
+  ALERT: sharp move detected in the last 24h
+
+Wrapped SOL (SOL): $66.9955, 24h -1.31%, risk 30/100 (Moderate)
+  no material change since last check
+
+Data by CoinGecko API. Not financial advice.

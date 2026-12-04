@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Long Tail Agent — Token Due-Diligence Memo</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0b0f14; --panel: #121922; --line: #243041;
+    --text: #e8eef4; --muted: #93a5b8; --accent: #4cc38a;
+    --warn: #e5a13d; --bad: #e5534b;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; padding: 28px 20px; line-height: 1.55; background: var(--bg); color: var(--text); }
+  main { max-width: 860px; margin: 0 auto; }
+  h1 { font-size: 1.5rem; margin-bottom: 4px; letter-spacing: -.01em; }
+  .sub { color: var(--muted); font-size: .9rem; }
+  .banner { background: #7c4a12; color: #ffe9c4; padding: 10px 14px; border-radius: 8px; font-weight: 600; margin: 16px 0; }
+  section { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; margin: 14px 0; }
+  section h2 { font-size: .95rem; margin: 0 0 10px; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
+  table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+  td, th { padding: 5px 6px; text-align: left; vertical-align: top; }
+  tr + tr td { border-top: 1px solid var(--line); }
+  .risk { font-size: 1.7rem; font-weight: 750; margin: 4px 0; }
+  .gauge { height: 10px; border-radius: 5px; background: var(--line); overflow: hidden; margin: 8px 0 14px; }
+  .gauge > div { height: 100%; border-radius: 5px; }
+  .cite { font-size: .78rem; color: var(--muted); }
+  .sources { font-size: .8rem; word-break: break-all; color: var(--muted); }
+  footer { margin-top: 24px; font-size: .85rem; color: var(--muted); }
+  .loader { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 14px 0; }
+  button, input[type=file] { font: inherit; }
+  button { background: var(--accent); color: #06281a; border: 0; border-radius: 8px; padding: 7px 14px; font-weight: 650; cursor: pointer; }
+  code { font-size: .85em; color: #b7d8c8; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Long Tail Agent — Solana Token Due-Diligence Memo</h1>
+  <p class="sub">Every figure is traceable to a CoinGecko endpoint call with a fetch timestamp. Missing data is reported as a gap, never invented.</p>
+
+  <div class="loader">
+    <button id="loadSample" type="button">Load memo.json</button>
+    <label>or open a memo JSON file: <input id="fileInput" type="file" accept=".json,application/json"></label>
+  </div>
+  <p class="sub">Generate a memo first: <code>python3 agent.py SMPL --mock --out demo/memo.json</code>, then serve this folder (<code>python3 -m http.server</code>) or pick the file above.</p>
+
+  <div id="app"><p>No memo loaded yet.</p></div>
+
+  <footer>Data by CoinGecko API. Not financial advice.</footer>
+</main>
+
+<script>
+const app = document.getElementById('app');
+
+function esc(s) {
+  return String(s ?? 'not available').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function usd(v) {
+  if (v === null || v === undefined) return 'not available';
+  const n = Number(v);
+  const digits = Math.abs(n) >= 1 ? 2 : 8;
+  return '$' + n.toLocaleString('en-US', {minimumFractionDigits: digits, maximumFractionDigits: digits});
+}
+function pct(v) {
+  if (v === null || v === undefined) return 'not available';
+  const n = Number(v);
+  return (n > 0 ? '+' : '') + n.toFixed(2) + '%';
+}
+function share(v) {
+  if (v === null || v === undefined) return 'not available';
+  return Number(v).toFixed(2) + '%';
+}
+function num1(v) {
+  if (v === null || v === undefined) return 'not available';
+  return Number(v).toFixed(1);
+}
+function ref(n) { return n ? ' <span class="cite">[' + n + ']</span>' : ''; }
+
+function render(m) {
+  const t = m.token, p = m.price, liq = m.liquidity, h = m.holders,
+        s = m.security, c = m.category, w = m.why_it_moved, r = m.risk;
+  let html = '';
+  if (m.sample_data) {
+    html += '<div class="banner">SAMPLE DATA (mock mode): figures below are bundled illustrative data, NOT live market data.</div>';
+  }
+  html += '<section><h2>' + esc(t.name) + ' (' + esc(t.symbol) + ')</h2>'
+    + '<table>'
+    + '<tr><td>Solana address</td><td><code>' + esc(t.address) + '</code></td></tr>'
+    + '<tr><td>Generated</td><td>' + esc(m.generated_at) + ' · mode: ' + esc(m.mode) + '</td></tr>'
+    + '<tr><td>Price</td><td>' + usd(p.price_usd) + ref(p.citations.price) + '</td></tr>'
+    + '<tr><td>24h change</td><td>' + pct(p.change_24h_pct) + ref(p.citations.change_24h) + '</td></tr>'
+    + '<tr><td>7d change</td><td>' + pct(p.change_7d_pct) + ref(p.citations.ohlcv) + '<br><span class="cite">' + esc(p.change_7d_method) + '</span></td></tr>'
+    + '<tr><td>24h volume</td><td>' + usd(p.volume_24h_usd) + '</td></tr>'
+    + '<tr><td>Market cap / FDV</td><td>' + usd(p.market_cap_usd) + ' / ' + usd(p.fdv_usd) + '</td></tr>'
+    + '</table></section>';
+
+  html += '<section><h2>Liquidity</h2><p>Total reserve (all pools): <strong>' + usd(liq.total_reserve_usd) + '</strong>' + ref(liq.citations.total_reserve) + '</p><table>'
+    + '<tr><th>Pool</th><th>Reserve</th><th>24h vol</th><th>24h</th><th>Buys/Sells</th><th>Created</th></tr>';
+  for (const pool of liq.top_pools) {
+    const flag = pool.reserve_flag ? '<br><span class="cite">⚠ ' + esc(pool.reserve_flag) + '</span>' : '';
+    html += '<tr><td>' + esc(pool.name) + '<br><span class="cite">' + esc(pool.dex) + '</span>' + flag + '</td><td>' + usd(pool.reserve_usd) + '</td><td>' + usd(pool.volume_24h_usd) + '</td><td>' + pct(pool.change_24h_pct) + '</td><td>' + esc(pool.buys_24h) + '/' + esc(pool.sells_24h) + '</td><td>' + esc(pool.pool_created_at) + '</td></tr>';
+  }
+  html += '</table></section>';
+
+  html += '<section><h2>Holders</h2><p>Holder count: <strong>' + esc(h.holder_count) + '</strong> · Top 10 share: <strong>' + share(h.top_10_pct) + '</strong>' + ref(h.citations.distribution) + '</p><table>'
+    + '<tr><th>#</th><th>Wallet</th><th>Share</th><th>Value</th></tr>';
+  for (const holder of h.top_holders.slice(0, 5)) {
+    html += '<tr><td>' + esc(holder.rank) + '</td><td><code>' + esc(holder.address) + '</code>' + (holder.label ? '<br><span class="cite">' + esc(holder.label) + '</span>' : '') + '</td><td>' + share(holder.percentage) + '</td><td>' + usd(holder.value_usd) + '</td></tr>';
+  }
+  html += '</table><p class="cite">' + esc(h.note) + '</p></section>';
+
+  html += '<section><h2>Security</h2><table>'
+    + '<tr><td>GT score</td><td>' + num1(s.gt_score) + ' (verified: ' + esc(s.gt_verified) + ')' + ref(s.citations.security) + '</td></tr>'
+    + '<tr><td>Mint authority</td><td>' + esc(s.mint_authority) + '</td></tr>'
+    + '<tr><td>Freeze authority</td><td>' + esc(s.freeze_authority) + '</td></tr>'
+    + '<tr><td>Honeypot</td><td>' + esc(s.is_honeypot) + '</td></tr>'
+    + '<tr><td>Developer holding</td><td>' + pct(s.developer_holding_percentage) + '</td></tr>'
+    + '</table></section>';
+
+  html += '<section><h2>Category context</h2>';
+  if (c.available) {
+    const pc = c.primary_category || {};
+    html += '<p>Primary category: <strong>' + esc(pc.name) + '</strong> · 24h ' + pct(pc.market_cap_change_24h_pct) + ref(pc.citation) + '</p><table>'
+      + '<tr><th>Comparable</th><th>Price</th><th>24h</th><th>7d</th></tr>';
+    for (const comp of (c.comparables || [])) {
+      html += '<tr><td>' + esc(comp.name) + ' (' + esc(comp.symbol) + ')</td><td>' + usd(comp.price_usd) + '</td><td>' + pct(comp.change_24h_pct) + '</td><td>' + pct(comp.change_7d_pct) + '</td></tr>';
+    }
+    html += '</table>';
+  } else {
+    html += '<p>Not available: ' + esc(c.reason) + '</p>';
+  }
+  html += '</section>';
+
+  html += '<section><h2>Why did it move?</h2>';
+  for (const line of w.explanation) html += '<p>' + esc(line) + '</p>';
+  html += '</section>';
+
+  const gaugeColor = r.score < 25 ? 'var(--accent)' : r.score < 50 ? 'var(--warn)' : 'var(--bad)';
+  html += '<section><h2>Risk score</h2><p class="risk">' + esc(r.score) + '/100 (' + esc(r.band) + ')</p>'
+    + '<div class="gauge"><div style="width:' + Math.min(100, Number(r.score)) + '%;background:' + gaugeColor + '"></div></div><table>'
+    + '<tr><th>Points</th><th>Rule</th><th>Evidence</th></tr>';
+  for (const rule of r.rules) {
+    html += '<tr><td>+' + esc(rule.points) + '</td><td>' + esc(rule.rule) + '</td><td>' + esc(rule.evidence) + ref(rule.citation) + '</td></tr>';
+  }
+  html += '</table><p class="cite">' + esc(r.note) + '</p></section>';
+
+  if (m.data_gaps && m.data_gaps.length) {
+    html += '<section><h2>Data gaps</h2><ul>';
+    for (const gap of m.data_gaps) html += '<li>' + esc(gap) + '</li>';
+    html += '</ul></section>';
+  }
+
+  html += '<section><h2>Sources</h2><ol class="sources">';
+  for (const e of m.citations) {
+    html += '<li>' + esc(e.endpoint) + ' — fetched ' + esc(e.fetched_at) + ' (' + esc(e.mode) + '): ' + esc(e.note) + '</li>';
+  }
+  html += '</ol></section>';
+
+  app.innerHTML = html;
+}
+
+async function loadMemoJson() {
+  try {
+    const res = await fetch('memo.json', {cache: 'no-store'});
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    render(await res.json());
+  } catch (err) {
+    app.innerHTML = '<p>Could not load memo.json (' + esc(err.message) + '). Generate it with the CLI, serve this folder over HTTP, or pick the file above.</p>';
+  }
+}
+document.getElementById('loadSample').addEventListener('click', loadMemoJson);
+document.getElementById('fileInput').addEventListener('change', async (ev) => {
+  const file = ev.target.files[0];
+  if (!file) return;
+  try { render(JSON.parse(await file.text())); }
+  catch (err) { app.innerHTML = '<p>That file is not valid memo JSON: ' + esc(err.message) + '</p>'; }
+});
+loadMemoJson();
+</script>
+</body>
+</html>
