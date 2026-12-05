@@ -153,7 +153,7 @@ oldest of all returned pools, and pools whose reserve exceeds 500× their
 
 ## Demo video
 
-<!-- TODO before submission: add the ≤3-minute demo video link (YouTube, Loom or X). -->
+Watch the 78-second demo: https://youtu.be/ioUiU5tWhb0
 
 ## Notes
 
